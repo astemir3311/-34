@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БЕРИМЕТР - Стройматериалы оптом и в розницу</title>
+    <style>
+        :root {
+            --primary-color: #F56A2C;
+            --secondary-color: #333;
+            --light-color: #fff;
+            --gray-color: #f5f5f5;
+            --dark-gray: #444;
+            --accent-color: #e65c00;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--secondary-color);
+            background-color: var(--light-color);
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--light-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 25px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+        
+        .cta-button {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 3px;
+            transition: 0.3s;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--dark-gray);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .secondary-button {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .secondary-button:hover {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+        
+        /* Categories Section */
+        .categories {
+            padding: 80px 0;
+            background-color: var(--gray-color);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: var(--secondary-color);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .category-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .category-card p {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+        }
+        
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .products-header h2 {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+        }
+        
+        .view-all {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .view-all:hover {
+            color: var(--accent-color);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #ff9900;
+        }
+        
+        .product-rating span {
+            margin-left: 5px;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+        
+        .add-to-cart {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--accent-color);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: var(--gray-color);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+        }
+        
+        .features-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .features-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .features-list li:before {
+            content: "✓";
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        .contact-text {
+            flex: 1;
+        }
+        
+        .contact-text h3 {
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .contact-form {
+            flex: 1;
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--accent-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--light-color);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            color: #aaa;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .nav-menu {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-menu li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .categories, .products, .about, .contact {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .products-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .about-text h2 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-info h2 {
+                font-size: 1.8rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+        
+        /* Alert styles */
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateX(200%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .alert.show {
+            transform: translateX(0);
+        }
+        
+        /* Product Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--dark-gray);
+            background: rgba(255,255,255,0.8);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            background: rgba(255,255,255,1);
+        }
+        
+        .modal-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid #eee;
+            background-color: var(--gray-color);
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .modal-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .modal-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #ff9900;
+        }
+        
+        .modal-rating span {
+            margin-left: 5px;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal-description {
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+        }
+        
+        .modal-specs {
+            margin-bottom: 20px;
+        }
+        
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .spec-name {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .modal-add-to-cart {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            flex: 1;
+        }
+        
+        .modal-add-to-cart:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .modal-view-product {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .modal-view-product:hover {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Alert div for notifications -->
+    <div id="alert" class="alert">Сообщение отправлено!</div>
+
+    <!-- Modal for product details -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h3 class="modal-title">Название товара</h3>
+                <div class="modal-price">0 ₽</div>
+                <div class="modal-rating">
+                    <span>⭐⭐⭐⭐⭐</span>
+                    <span>(0 отзывов)</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="https://via.placeholder.com/600x300?text=Продукт" alt="Продукт">
+                </div>
+                <div class="modal-description">
+                    <p>Подробное описание товара. Здесь будет информация о характеристиках, преимуществах и особенностях использования данного продукта.</p>
+                </div>
+                <div class="modal-specs">
+                    <h4>Характеристики:</h4>
+                    <div class="spec-item">
+                        <span class="spec-name">Бренд:</span>
+                        <span class="spec-value">Бренд</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Модель:</span>
+                        <span class="spec-value">Модель</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Артикул:</span>
+                        <span class="spec-value">ART-000</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Вес:</span>
+                        <span class="spec-value">0 кг</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Гарантия:</span>
+                        <span class="spec-value">1 год</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-add-to-cart">Добавить в корзину</button>
+                <button class="modal-view-product">Посмотреть товар</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://lyubimiigorod.ru/images/cards/6852f17984cf7.jpg" alt="БЕРИМЕТР">
+                    <div class="logo-text">БЕРИМЕТР</div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#categories">Категории</a></li>
+                    <li><a href="#products">Товары</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+                <a href="#contact" class="cta-button">Заказать звонок</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Ваш партнер в мире строительства и ремонта</h1>
+            <p>Огромный выбор строительных и отделочных материалов, электроинструмента, все для вашего качественного ремонта. Оптом и в розницу. Российского и зарубежного производства.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="cta-button">Посмотреть товары</a>
+                <a href="#contact" class="secondary-button">Связаться с нами</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+    <div class="container">
+        <h2 class="section-title">Категории товаров</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="https://img.freepik.com/premium-photo/stacked-building-materials-warehouse_681298-16581.jpg?semt=ais_hybrid" alt="Строительные материалы" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h3>Строительные материалы</h3>
+                <p>Бетон, кирпич, блоки, арматура и другие материалы для возведения конструкций</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="https://rsei.ru/wp-content/uploads/2025/10/strojmaterialy.jpg" alt="Отделочные материалы" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h3>Отделочные материалы</h3>
+                <p>Плитка, обои, краски, ламинат, паркет и другие материалы для внутренней отделки</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="https://www.левша.рф/upload/medialibrary/c63/c63612312df233cd3842597950d68528.jpg" alt="Электроинструмент" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h3>Электроинструмент</h3>
+                <p>Дрели, болгарки, шлифовальные машины, перфораторы и другое оборудование</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="https://upgrade22.com/upload/shop_1/4/2/2/group_4224/Kee9aee44-7781-11ec-968a-a85e4511fb61daeeeef.jpg" alt="Инструменты и оснастка" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h3>Инструменты и оснастка</h3>
+                <p>Ручной инструмент, сверла, пилы, абразивы и расходные материалы</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="https://www.rowlen.co.uk/wp-content/uploads/2023/05/Megaflo.jpg" alt="Сантехника и отопление" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h3>Сантехника и отопление</h3>
+                <p>Трубы, фитинги, радиаторы, смесители и другое оборудование для водоснабжения</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="https://static.tildacdn.com/tild6463-3938-4337-b833-356261623435/541e18e3dd1470211be0.jpg" alt="Ландшафтные материалы" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h3>Ландшафтные материалы</h3>
+                <p>Грунт, удобрения, бордюры, декоративные камни и материалы для благоустройства</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="https://stoyakdv.ru/upload/iblock/ede/4s2ubecw71anvlexsfkvfh8zl16632qd.jpg" alt="Ландшафтные материалы" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h3>Краски для строительства</h3>
+                <p>Масляные, Водоэмульсионные, Акриловые, Силикатные</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <img src="https://i.pinimg.com/736x/fe/9d/3e/fe9d3ed03df07b9a403f7255d39e11c8.jpg" alt="Ландшафтные материалы" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h3>Двери,Окна</h3>
+                <p>Двери и Окна из разных метериалов</p>
+            </div>
+        </div>  
+    </div>
+</section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="products-header">
+                <h2>Популярные товары</h2>
+                <a href="#categories" class="view-all">Посмотреть все →</a>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card" data-product-id="1">
+                    <div class="product-image">
+                        <img src="https://static.insales-cdn.com/images/products/1/5145/2421249049/fa4b938c6e2d8f6636e8e2e35db30c709d0560e6.jpg" alt="Дрель Ударная">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Дрель ударная Bosch GBH 2-26 DRE</h3>
+                        <div class="product-price">12 500 ₽</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐⭐</span>
+                            <span>(45 отзывов)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card" data-product-id="2">
+                    <div class="product-image">
+                        <img src="https://zv.market/upload/iblock/52f/tsement_btsk_portland_tsement_tsem1_42_5n_25kg_m500_d0_belorussiya.jpg" alt="Цемент М500">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Цемент портландский М500 Д0</h3>
+                        <div class="product-price">350 ₽</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐☆</span>
+                            <span>(28 отзывов)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card" data-product-id="3">
+                    <div class="product-image">
+                        <img src="https://avatars.mds.yandex.net/i?id=0c770e336df4233845d6329d628248c6_l-5657501-images-thumbs&n=13" alt="Ламинат 33 класс">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Ламинат 33 класс 12 мм</h3>
+                        <div class="product-price">850 ₽/м²</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐⭐</span>
+                            <span>(67 отзывов)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card" data-product-id="4">
+                    <div class="product-image">
+                        <img src="https://images.idd35.ru/product_images/normal/stock/product_images/y/yj8xta5f3vdoahhh.jpg" alt="Штукатурка">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Штукатурка гипсовая Knauf Ротбанд</h3>
+                        <div class="product-price">280 ₽</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐☆</span>
+                            <span>(32 отзыва)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card" data-product-id="5">
+                    <div class="product-image">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/5327057/2a00000194a0139257fce88e91655b38c2ea/orig" alt="Перфоратор">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Перфоратор Makita HR2470</h3>
+                        <div class="product-price">15 800 ₽</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐⭐</span>
+                            <span>(38 отзывов)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card" data-product-id="6">
+                    <div class="product-image">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/5031100/2a0000018e4b86465160a37a39d97093b26c/orig" alt="Краска">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Краска акриловая Tikkurila Euro 1</h3>
+                        <div class="product-price">750 ₽/л</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐☆</span>
+                            <span>(52 отзыва)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <!-- Product 7 -->
+                <div class="product-card" data-product-id="7">
+                    <div class="product-image">
+                        <img src="https://avatars.mds.yandex.net/i?id=fa275636cca53a78410a478e6b88fd0c_l-16497773-images-thumbs&n=13" alt="Плитка">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Плитка керамическая 30x60 см</h3>
+                        <div class="product-price">420 ₽/шт</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐⭐</span>
+                            <span>(89 отзывов)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <!-- Product 8 -->
+                <div class="product-card" data-product-id="8">
+                    <div class="product-image">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/14117740/2a00000196bc85499693f572677faf9ba99a/orig" alt="Смеситель">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Смеситель для раковины Grohe</h3>
+                        <div class="product-price">3 200 ₽</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐☆</span>
+                            <span>(41 отзыв)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <!-- Product 9 -->
+                <div class="product-card" data-product-id="9">
+                    <div class="product-image">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/4860193/2a00000192582c95bac113a03be836d32c89/orig" alt="Лестница">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Лестница алюминиевая 3-х секционная</h3>
+                        <div class="product-price">4 500 ₽</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐⭐</span>
+                            <span>(27 отзывов)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <!-- Product 10 -->
+                <div class="product-card" data-product-id="10">
+                    <div class="product-image">
+                        <img src="https://cdn1.ozone.ru/s3/multimedia-5/c600/6796276925.jpg" alt="Фен">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Фен строительный Heat Gun 2000W</h3>
+                        <div class="product-price">1 800 ₽</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐☆</span>
+                            <span>(33 отзыва)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <!-- Product 11 -->
+                <div class="product-card" data-product-id="11">
+                    <div class="product-image">
+                        <img src="https://ir.ozone.ru/s3/multimedia-r/6471511503.jpg" alt="Пена">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Монтажная пена Soudal</h3>
+                        <div class="product-price">220 ₽</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐⭐</span>
+                            <span>(76 отзывов)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <!-- Product 12 -->
+                <div class="product-card" data-product-id="12">
+                    <div class="product-image">
+                        <img src="https://avatars.mds.yandex.net/get-mpic/11393590/2a0000018ba07f67bc5211e0ab566ef18ab0/orig" alt="Светильник">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Светильник LED 18W</h3>
+                        <div class="product-price">380 ₽</div>
+                        <div class="product-rating">
+                            <span>⭐⭐⭐⭐☆</span>
+                            <span>(55 отзывов)</span>
+                        </div>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://avatars.mds.yandex.net/get-altay/14506105/2a0000019784d97ce1dab0df326f7c9e394c/XXXL" alt="Наш магазин">
+                </div>
+                <div class="about-text">
+                    <h2>О компании БЕРИМЕТР</h2>
+                    <p>Мы работаем на рынке строительных материалов с 2005 года и за это время завоевали доверие тысяч клиентов по всей России. Наша цель — сделать процесс ремонта и строительства максимально простым и доступным для каждого клиента.</p>
+                    <p>Мы предлагаем широкий ассортимент продукции как отечественных, так и зарубежных производителей, что позволяет подобрать оптимальное решение для любого проекта и бюджета.</p>
+                    <ul class="features-list">
+                        <li>Более 50 000 наименований товаров</li>
+                        <li>Собственный склад площадью 15 000 м²</li>
+                        <li>Доставка по всей России</li>
+                        <li>Профессиональные консультации специалистов</li>
+                        <li>Гарантия качества и официальные сертификаты</li>
+                        <li>Гибкая система скидок для оптовых покупателей</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Связаться с нами</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Наши контакты</h2>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon"></div>
+                            <div class="contact-text">
+                                <h3>Адрес</h3>
+                                <p>г. Нальчик, ул. Строительная, д. 15</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"></div>
+                            <div class="contact-text">
+                                <h3>Телефон</h3>
+                                <p>+7 (777) 777-77-77</p>
+                                <p>+7 (777) 777-77-77</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"></div>
+                            <div class="contact-text">
+                                <h3>Электронная почта</h3>
+                                <p>info@berimetr.ru</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"></div>
+                            <div class="contact-text">
+                                <h3>Режим работы</h3>
+                                <p>Пн-Сб: 9:00 - 20:00</p>
+                                <p>Вс: 10:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Оставьте заявку</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Имя</label>
+                            <input type="text" id="name" class="form-control" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Телефон</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+7 (XXX) XXX-XX-XX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="Ваш email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Сообщение</label>
+                            <textarea id="message" class="form-control" rows="5" placeholder="Чем мы можем вам помочь?" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>БЕРИМЕТР</h3>
+                    <p>Ваш надежный партнер в мире строительства и ремонта. Огромный выбор материалов, профессиональные консультации, выгодные цены.</p>                   
+                </div>
+                <div class="footer-column">
+                    <h3>Категории</h3>
+                    <ul class="footer-links">
+                        <li><a href="#categories">Строительные материалы</a></li>
+                        <li><a href="#categories">Отделочные материалы</a></li>
+                        <li><a href="#categories">Электроинструмент</a></li>
+                        <li><a href="#categories">Инструменты и оснастка</a></li>
+                        <li><a href="#categories">Сантехника и отопление</a></li>
+                        <li><a href="#categories">Ландшафтные материалы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Информация</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Подписка</h3>
+                    <p>Подпишитесь на нашу рассылку и получайте эксклюзивные предложения и новости.</p>
+                    <form id="subscribeForm">
+                        <div class="form-group">
+                            <input type="email" id="subscribeEmail" class="form-control" placeholder="Ваш email" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 БЕРИМЕТР. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productTitle = this.closest('.product-card').querySelector('.product-title').textContent;
+                showAlert(`Товар "${productTitle}" добавлен в корзину!`);
+                this.textContent = 'В корзине ✓';
+                this.style.backgroundColor = '#4CAF50';
+                setTimeout(() => {
+                    this.textContent = 'Добавить в корзину';
+                    this.style.backgroundColor = '';
+                }, 2000);
+            });
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            showAlert(`Спасибо, ${name}! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.`);
+            this.reset();
+        });
+
+        // Subscribe form submission
+        document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('subscribeEmail').value;
+            showAlert(`Спасибо за подписку! Мы будем присылать вам эксклюзивные предложения на ${email}`);
+            this.reset();
+        });
+
+        // Alert function
+        function showAlert(message) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.classList.add('show');
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 3000);
+        }
+
+        // Product modal functionality
+        const productModal = document.getElementById('productModal');
+        const closeModal = document.querySelector('.close-modal');
+        const productCards = document.querySelectorAll('.product-card');
+
+        // Product data
+        const products = {
+            1: {
+                title: 'Дрель ударная Bosch GBH 2-26 DRE',
+                price: '12 500 ₽',
+                rating: '⭐⭐⭐⭐⭐ (45 отзывов)',
+                image: 'https://static.insales-cdn.com/images/products/1/5145/2421249049/fa4b938c6e2d8f6636e8e2e35db30c709d0560e6.jpg',
+                description: 'Профессиональная ударная дрель Bosch GBH 2-26 DRE с мощным двигателем и эргономичной ручкой. Идеально подходит для сверления в бетоне, камне и металле. Обладает функцией регулировки скорости и реверса.',
+                specs: [
+                    { name: 'Бренд', value: 'Bosch' },
+                    { name: 'Мощность', value: '800 Вт' },
+                    { name: 'Частота вращения', value: '0-2.900 об/мин' },
+                    { name: 'Вес', value: '2.8 кг' },
+                    { name: 'Гарантия', value: '2 года' }
+                ]
+            },
+            2: {
+                title: 'Цемент портландский М500 Д0',
+                price: '350 ₽',
+                rating: '⭐⭐⭐⭐☆ (28 отзывов)',
+                image: 'https://zv.market/upload/iblock/52f/tsement_btsk_portland_tsement_tsem1_42_5n_25kg_m500_d0_belorussiya.jpg',
+                description: 'Высокопрочный цемент портландский марки М500 Д0, предназначенный для изготовления бетонных и железобетонных конструкций, а также для кладочных и штукатурных растворов. Отличается высокой прочностью и быстрым набором прочности.',
+                specs: [
+                    { name: 'Бренд', value: 'Российский производитель' },
+                    { name: 'Марка', value: 'М500 Д0' },
+                    { name: 'Вес', value: '25 кг' },
+                    { name: 'Срок годности', value: '6 месяцев' },
+                    { name: 'Гарантия', value: 'Соответствует ГОСТ' }
+                ]
+            },
+            3: {
+                title: 'Ламинат 33 класс 12 мм',
+                price: '850 ₽/м²',
+                rating: '⭐⭐⭐⭐⭐ (67 отзывов)',
+                image: 'https://avatars.mds.yandex.net/i?id=0c770e336df4233845d6329d628248c6_l-5657501-images-thumbs&n=13',
+                description: 'Износостойкий ламинат 33 класса толщиной 12 мм с замковым соединением. Идеально подходит для жилых помещений с высокой проходимостью. Обладает отличными звукоизоляционными свойствами и устойчив к царапинам.',
+                specs: [
+                    { name: 'Класс износостойкости', value: '33' },
+                    { name: 'Толщина', value: '12 мм' },
+                    { name: 'Площадь упаковки', value: '2.2 м²' },
+                    { name: 'Вес', value: '18 кг' },
+                    { name: 'Гарантия', value: '10 лет' }
+                ]
+            },
+            4: {
+                title: 'Штукатурка гипсовая Knauf Ротбанд',
+                price: '280 ₽',
+                rating: '⭐⭐⭐⭐☆ (32 отзыва)',
+                image: 'https://images.idd35.ru/product_images/normal/stock/product_images/y/yj8xta5f3vdoahhh.jpg',
+                description: 'Высококачественная гипсовая штукатурка Knauf Ротбанд для выравнивания стен и потолков. Обладает хорошей адгезией, легко наносится и быстро сохнет. Подходит для внутренних работ в помещениях с нормальной влажностью.',
+                specs: [
+                    { name: 'Бренд', value: 'Knauf' },
+                    { name: 'Вес', value: '10 кг' },
+                    { name: 'Расход', value: '0.8-1.2 кг/м²' },
+                    { name: 'Время схватывания', value: '30-40 минут' },
+                    { name: 'Гарантия', value: 'Соответствует ГОСТ' }
+                ]
+            },
+            5: {
+                title: 'Перфоратор Makita HR2470',
+                price: '15 800 ₽',
+                rating: '⭐⭐⭐⭐⭐ (38 отзывов)',
+                image: 'https://avatars.mds.yandex.net/get-mpic/5327057/2a00000194a0139257fce88e91655b38c2ea/orig',
+                description: 'Профессиональный перфоратор Makita HR2470 с мощным двигателем и возможностью работы в трех режимах: сверление, долбление и сверление с ударом. Имеет систему пылеудаления и эргономичную ручку для комфортной работы.',
+                specs: [
+                    { name: 'Бренд', value: 'Makita' },
+                    { name: 'Мощность', value: '800 Вт' },
+                    { name: 'Частота вращения', value: '0-1.200 об/мин' },
+                    { name: 'Вес', value: '4.2 кг' },
+                    { name: 'Гарантия', value: '2 года' }
+                ]
+            },
+            6: {
+                title: 'Краска акриловая Tikkurila Euro 1',
+                price: '750 ₽/л',
+                rating: '⭐⭐⭐⭐☆ (52 отзыва)',
+                image: 'https://avatars.mds.yandex.net/get-mpic/5031100/2a0000018e4b86465160a37a39d97093b26c/orig',
+                description: 'Высококачественная акриловая краска Tikkurila Euro 1 для внутренних работ. Обладает отличной покрывающей способностью, устойчива к мытью и не имеет запаха. Подходит для окраски стен и потолков в жилых помещениях.',
+                specs: [
+                    { name: 'Бренд', value: 'Tikkurila' },
+                    { name: 'Объем', value: '2.7 л' },
+                    { name: 'Расход', value: '8-10 м²/л' },
+                    { name: 'Время высыхания', value: '1 час' },
+                    { name: 'Гарантия', value: 'Соответствует ГОСТ' }
+                ]
+            },
+            7: {
+                title: 'Плитка керамическая 30x60 см',
+                price: '420 ₽/шт',
+                rating: '⭐⭐⭐⭐⭐ (89 отзывов)',
+                image: 'https://avatars.mds.yandex.net/i?id=fa275636cca53a78410a478e6b88fd0c_l-16497773-images-thumbs&n=13',
+                description: 'Керамическая плитка размером 30x60 см для внутренней отделки стен. Имеет износостойкую поверхность, устойчива к влаге и химическим воздействиям. Подходит для кухонь, ванных комнат и других помещений с повышенной влажностью.',
+                specs: [
+                    { name: 'Размер', value: '30x60 см' },
+                    { name: 'Толщина', value: '8 мм' },
+                    { name: 'Площадь', value: '0.18 м²' },
+                    { name: 'Вес', value: '1.2 кг' },
+                    { name: 'Гарантия', value: '10 лет' }
+                ]
+            },
+            8: {
+                title: 'Смеситель для раковины Grohe',
+                price: '3 200 ₽',
+                rating: '⭐⭐⭐⭐☆ (41 отзыв)',
+                image: 'https://avatars.mds.yandex.net/get-mpic/14117740/2a00000196bc85499693f572677faf9ba99a/orig',
+                description: 'Современный смеситель для раковины от немецкого бренда Grohe. Изготовлен из высококачественной латуни с хромированным покрытием. Обладает долговечным механизмом и удобной ручкой управления. Подходит для установки в ванной комнате или на кухне.',
+                specs: [
+                    { name: 'Бренд', value: 'Grohe' },
+                    { name: 'Материал', value: 'Латунь' },
+                    { name: 'Высота', value: '25 см' },
+                    { name: 'Гарантия', value: '5 лет' },
+                    { name: 'Совместимость', value: 'Стандартный подвод' }
+                ]
+            },
+            9: {
+                title: 'Лестница алюминиевая 3-х секционная',
+                price: '4 500 ₽',
+                rating: '⭐⭐⭐⭐⭐ (27 отзывов)',
+                image: 'https://avatars.mds.yandex.net/get-mpic/4860193/2a00000192582c95bac113a03be836d32c89/orig',
+                description: 'Алюминиевая трехсекционная лестница с противоскользящими ступенями и удобными ручками. Легкая и прочная конструкция позволяет использовать ее для работ на высоте до 4 метров. Имеет надежные защелки и компактно складывается.',
+                specs: [
+                    { name: 'Материал', value: 'Алюминий' },
+                    { name: 'Высота', value: '4 м' },
+                    { name: 'Вес', value: '12 кг' },
+                    { name: 'Количество ступеней', value: '12' },
+                    { name: 'Гарантия', value: '3 года' }
+                ]
+            },
+            10: {
+                title: 'Фен строительный Heat Gun 2000W',
+                price: '1 800 ₽',
+                rating: '⭐⭐⭐⭐☆ (33 отзыва)',
+                image: 'https://cdn1.ozone.ru/s3/multimedia-5/c600/6796276925.jpg',
+                description: 'Мощный строительный фен с регулируемой температурой и двумя режимами работы. Идеально подходит для удаления старой краски, разогрева клеевых составов, усадки термоусадочной пленки и других строительных задач. Имеет эргономичную ручку и защиту от перегрева.',
+                specs: [
+                    { name: 'Мощность', value: '2000 Вт' },
+                    { name: 'Температура', value: '50-600°C' },
+                    { name: 'Вес', value: '0.8 кг' },
+                    { name: 'Гарантия', value: '1 год' },
+                    { name: 'Производитель', value: 'Китай' }
+                ]
+            },
+            11: {
+                title: 'Монтажная пена Soudal',
+                price: '220 ₽',
+                rating: '⭐⭐⭐⭐⭐ (76 отзывов)',
+                image: 'https://ir.ozone.ru/s3/multimedia-r/6471511503.jpg',
+                description: 'Высококачественная монтажная пена Soudal для герметизации и теплоизоляции щелей и стыков. Обладает отличной адгезией к различным поверхностям, быстротвердеющая и не содержит CFC. Подходит для внутренних и наружных работ.',
+                specs: [
+                    { name: 'Бренд', value: 'Soudal' },
+                    { name: 'Объем', value: '750 мл' },
+                    { name: 'Расход', value: '40-60 л' },
+                    { name: 'Время полимеризации', value: '30-45 минут' },
+                    { name: 'Гарантия', value: 'Соответствует ГОСТ' }
+                ]
+            },
+            12: {
+                title: 'Светильник LED 18W',
+                price: '380 ₽',
+                rating: '⭐⭐⭐⭐☆ (55 отзывов)',
+                image: 'https://avatars.mds.yandex.net/get-mpic/11393590/2a0000018ba07f67bc5211e0ab566ef18ab0/orig',
+                description: 'Энергосберегающий LED светильник мощностью 18 Вт с теплым белым светом. Имеет современный дизайн и подходит для установки в жилых помещениях, офисах и коммерческих объектах. Обладает длительным сроком службы и низким энергопотреблением.',
+                specs: [
+                    { name: 'Мощность', value: '18 Вт' },
+                    { name: 'Цветовая температура', value: '3000K' },
+                    { name: 'Световой поток', value: '1600 Лм' },
+                    { name: 'Срок службы', value: '25 000 часов' },
+                    { name: 'Гарантия', value: '2 года' }
+                ]
+            }
+        };
+
+        // Open product modal
+        productCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product-id');
+                const product = products[productId];
+                
+                if (product) {
+                    document.querySelector('.modal-title').textContent = product.title;
+                    document.querySelector('.modal-price').textContent = product.price;
+                    document.querySelector('.modal-rating').innerHTML = `<span>${product.rating}</span>`;
+                    document.querySelector('.modal-image img').src = product.image;
+                    
+                    const descriptionEl = document.querySelector('.modal-description p');
+                    descriptionEl.textContent = product.description;
+                    
+                    const specsContainer = document.querySelector('.modal-specs');
+                    specsContainer.innerHTML = '<h4>Характеристики:</h4>';
+                    
+                    product.specs.forEach(spec => {
+                        const specItem = document.createElement('div');
+                        specItem.className = 'spec-item';
+                        specItem.innerHTML = `
+                            <span class="spec-name">${spec.name}:</span>
+                            <span class="spec-value">${spec.value}</span>
+                        `;
+                        specsContainer.appendChild(specItem);
+                    });
+                    
+                    productModal.style.display = 'flex';
+                }
+            });
+        });
+
+        // Close product modal
+        closeModal.addEventListener('click', function() {
+            productModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === productModal) {
+                productModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
